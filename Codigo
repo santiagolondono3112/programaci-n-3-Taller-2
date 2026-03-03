@@ -1,0 +1,38 @@
+% conexion(Origen, Destino, Costo).
+conexion(vancouver, edmonton, 16).
+conexion(vancouver, calgary, 13).
+conexion(calgary, edmonton, 4).
+conexion(edmonton, saskatoon, 12).
+conexion(saskatoon, calgary, 9).
+conexion(calgary, regina, 14).
+conexion(regina, saskatoon, 7).
+conexion(saskatoon, winnipeg, 20).
+conexion(regina, winnipeg, 4).
+
+%¿Existe conexión directa entre X y Y?
+existe_conexion(X, Y) :-
+conexion(X, Y, _).
+
+%¿Con qué nodos está conectado X y cuál es el costo?
+conectado_con(X, Y, Costo) :-
+conexion(X, Y, Costo).
+
+%determinar si un nodo tiene aristas salientes
+tiene_aristas(X) :-
+conexion(X, _, _).
+
+%Costo para ir de X a Z pasando por Y
+costo_pasando_por(X, Y, Z, CostoTotal) :-
+conexion(X, Y, C1),
+conexion(Y, Z, C2),
+CostoTotal is C1 + C2.
+
+%¿Es posible viajar de X a Y?
+puede_viajar(X, Y) :-
+puede_viajar(X, Y, [X]).
+puede_viajar(X, Y, _) :-
+conexion(X, Y, _).
+puede_viajar(X, Y, Visitados) :-
+conexion(X, Z, _),
+\+ member(Z, Visitados),
+puede_viajar(Z, Y, [Z|Visitados]).
